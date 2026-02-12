@@ -1,9 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route } from 'react-router-dom'; // 👈 NUEVO
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import 'bootstrap/dist/css/bootstrap.min.css'; // Restore Bootstrap
 import './index.css';
-import App from './App.jsx';
-import Usuario from './admin/Usuario.jsx'; // 👈 NUEVO
+import { AuthProvider } from './context/AuthProvider';
+import Login from './pages/Login';
+import Usuario from './admin/Usuario.jsx';
 import Curso from './admin/Curso.jsx';
 import Horario from './admin/Horario.jsx';
 import Aula from './admin/Aula.jsx';
@@ -80,84 +82,86 @@ import VerTrabajoAlumno from './alumno/VerTrabajoAlumno.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter> {/* 👈 ENVOLVER CON BROWSERROUTER */}
-      <Routes>
-        <Route path="/" element={<App />} />
-        <Route path="/usuario" element={<Usuario />} />
-        <Route path="/curso" element={<Curso />} />
-        <Route path="/horario" element={<Horario />} />
-        <Route path="/aula" element={<Aula />} />
-        <Route path="/noticia" element={<Noticia />} />
-        <Route path="/materia" element={<Materia />} />
-        <Route path="/grado" element={<Grado />} />
-        <Route path="/jornada" element={<Jornada />} />
-        <Route path="/CrearUsuario" element={<CrearUsuario />} />
-        <Route path="/VerUsuario/:id" element={<VerUsuario />} />
-        <Route path="/VerCurso/:id" element={<VerCurso />} />
-        <Route path="/CrearCurso" element={<CrearCurso />} />
-        <Route path="/CrearHorario" element={<CrearHorario />} />
-        <Route path="/VerHorario/:id" element={<VerHorario />} />
-        <Route path="/ActualizarHorario/:id" element={<ActualizarHorario />} />
-        <Route path="/CrearAula" element={<CrearAula />} />
-        <Route path="/CrearNoticia" element={<CrearNoticia />} />
-        <Route path="/ActualizarNoticia/:id" element={<ActualizarNoticia />} />
-        <Route path="/VerNoticia/:id" element={<VerNoticia />} />
-        <Route path="/VerAula/:id" element={<VerAula />} />
-        <Route path="/Trabajos/:id" element={<Trabajos />} />
-        <Route path="/Notas/:id" element={<Notas />} />
-        <Route path="/Personas/:id" element={<Personas />} />
-        <Route path="/CrearTrabajo/:id" element={<CrearTrabajo />} />
-        <Route path="/ActualizarTrabajo/:id" element={<ActualizarTrabajo />} />
-        <Route path="/VerTrabajo/:trabajoId/:aulaId" element={<VerTrabajo />} />
-        <Route path="/VerTrabajoEntregado/:trabajoId/:aulaId" element={<VerTrabajoEntregado />} />
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/usuario" element={<Usuario />} />
+          <Route path="/curso" element={<Curso />} />
+          <Route path="/horario" element={<Horario />} />
+          <Route path="/aula" element={<Aula />} />
+          <Route path="/noticia" element={<Noticia />} />
+          <Route path="/materia" element={<Materia />} />
+          <Route path="/grado" element={<Grado />} />
+          <Route path="/jornada" element={<Jornada />} />
+          <Route path="/CrearUsuario" element={<CrearUsuario />} />
+          <Route path="/VerUsuario/:id" element={<VerUsuario />} />
+          <Route path="/VerCurso/:id" element={<VerCurso />} />
+          <Route path="/CrearCurso" element={<CrearCurso />} />
+          <Route path="/CrearHorario" element={<CrearHorario />} />
+          <Route path="/VerHorario/:id" element={<VerHorario />} />
+          <Route path="/ActualizarHorario/:id" element={<ActualizarHorario />} />
+          <Route path="/CrearAula" element={<CrearAula />} />
+          <Route path="/CrearNoticia" element={<CrearNoticia />} />
+          <Route path="/ActualizarNoticia/:id" element={<ActualizarNoticia />} />
+          <Route path="/VerNoticia/:id" element={<VerNoticia />} />
+          <Route path="/VerAula/:id" element={<VerAula />} />
+          <Route path="/Trabajos/:id" element={<Trabajos />} />
+          <Route path="/Notas/:id" element={<Notas />} />
+          <Route path="/Personas/:id" element={<Personas />} />
+          <Route path="/CrearTrabajo/:id" element={<CrearTrabajo />} />
+          <Route path="/ActualizarTrabajo/:id" element={<ActualizarTrabajo />} />
+          <Route path="/VerTrabajo/:trabajoId/:aulaId" element={<VerTrabajo />} />
+          <Route path="/VerTrabajoEntregado/:trabajoId/:aulaId" element={<VerTrabajoEntregado />} />
 
-        {/*--Aqui los links del Coordinador--*/}
-        <Route path="/PrincipalCoordinador" element={<PrincipalCoordinador />} />
-        <Route path="/HorarioCoordinador" element={<HorarioCoordinador />} />
-        <Route path="/NoticiaCoordinador" element={<NoticiaCoordinador />} />
-        <Route path="/MateriaCoordinador" element={<MateriaCoordinador />} />
-        <Route path="/GradoCoordinador" element={<GradoCoordinador />} />
-        <Route path="/JornadaCoordinador" element={<JornadaCoordinador />} />
-        <Route path="/CrearCursoCoordinador" element={<CrearCursoCoordinador />} />
-        <Route path="/VerCursoCoordinador/:id" element={<VerCursoCoordinador />} />
-        <Route path="/CrearHorarioCoordinador" element={<CrearHorarioCoordinador />} />
-        <Route path="/ActualizarHorarioCoordinador/:id" element={<ActualizarHorarioCoordinador />} />
-        <Route path="/VerHorarioCoordinador/:id" element={<VerHorarioCoordinador />} />
-        <Route path="/VerNoticiaCoordinador/:id" element={<VerNoticiaCoordinador />} />
-        <Route path="/ActualizarNoticiaCoordinador/:id" element={<ActualizarNoticiaCoordinador />} />
-        <Route path="/CrearNoticiaCoordinador" element={<CrearNoticiaCoordinador />} />
-        <Route path="/PerfilCoordinador" element={<PerfilCoordinador />} />
+          {/*--Aqui los links del Coordinador--*/}
+          <Route path="/PrincipalCoordinador" element={<PrincipalCoordinador />} />
+          <Route path="/HorarioCoordinador" element={<HorarioCoordinador />} />
+          <Route path="/NoticiaCoordinador" element={<NoticiaCoordinador />} />
+          <Route path="/MateriaCoordinador" element={<MateriaCoordinador />} />
+          <Route path="/GradoCoordinador" element={<GradoCoordinador />} />
+          <Route path="/JornadaCoordinador" element={<JornadaCoordinador />} />
+          <Route path="/CrearCursoCoordinador" element={<CrearCursoCoordinador />} />
+          <Route path="/VerCursoCoordinador/:id" element={<VerCursoCoordinador />} />
+          <Route path="/CrearHorarioCoordinador" element={<CrearHorarioCoordinador />} />
+          <Route path="/ActualizarHorarioCoordinador/:id" element={<ActualizarHorarioCoordinador />} />
+          <Route path="/VerHorarioCoordinador/:id" element={<VerHorarioCoordinador />} />
+          <Route path="/VerNoticiaCoordinador/:id" element={<VerNoticiaCoordinador />} />
+          <Route path="/ActualizarNoticiaCoordinador/:id" element={<ActualizarNoticiaCoordinador />} />
+          <Route path="/CrearNoticiaCoordinador" element={<CrearNoticiaCoordinador />} />
+          <Route path="/PerfilCoordinador" element={<PerfilCoordinador />} />
 
-        {/*--Aqui los links del Profesor--*/}
-        <Route path="/PrincipalProfesor" element={<PrincipalProfesor />} />
-        <Route path="/NoticiaProfesor" element={<NoticiaProfesor />} />
-        <Route path="/VerNoticiaProfesor/:id" element={<VerNoticiaProfesor />} />
-        <Route path="/HorarioProfesor" element={<HorarioProfesor />} />
-        <Route path="/ClaseProfesor" element={<ClaseProfesor />} />
-        <Route path="/PerfilProfesor" element={<PerfilProfesor />} />
-        <Route path="/CrearAulaProfesor" element={<CrearAulaProfesor />} />
-        <Route path="/VerAulaProfesor/:id" element={<VerAulaProfesor />} />
-        <Route path="/TrabajoProfesor/:id" element={<TrabajoProfesor />} />
-        <Route path="/PersonasProfesor/:id" element={<PersonasProfesor />} />
-        <Route path="/NotaProfesor/:id" element={<NotaProfesor />} />
-        <Route path="/CrearTrabajoProfesor/:id" element={<CrearTrabajoProfesor />} />
-        <Route path="/ActualizarTrabajoProfesor/:id" element={<ActualizarTrabajoProfesor />} />
-        <Route path="/VerTrabajoProfesor/:trabajoId/:aulaId" element={<VerTrabajoProfesor />} />
-        <Route path="/VerTrabajoEntregadoProfesor/:trabajoId/:aulaId" element={<VerTrabajoEntregadoProfesor />} />
+          {/*--Aqui los links del Profesor--*/}
+          <Route path="/PrincipalProfesor" element={<PrincipalProfesor />} />
+          <Route path="/NoticiaProfesor" element={<NoticiaProfesor />} />
+          <Route path="/VerNoticiaProfesor/:id" element={<VerNoticiaProfesor />} />
+          <Route path="/HorarioProfesor" element={<HorarioProfesor />} />
+          <Route path="/ClaseProfesor" element={<ClaseProfesor />} />
+          <Route path="/PerfilProfesor" element={<PerfilProfesor />} />
+          <Route path="/CrearAulaProfesor" element={<CrearAulaProfesor />} />
+          <Route path="/VerAulaProfesor/:id" element={<VerAulaProfesor />} />
+          <Route path="/TrabajoProfesor/:id" element={<TrabajoProfesor />} />
+          <Route path="/PersonasProfesor/:id" element={<PersonasProfesor />} />
+          <Route path="/NotaProfesor/:id" element={<NotaProfesor />} />
+          <Route path="/CrearTrabajoProfesor/:id" element={<CrearTrabajoProfesor />} />
+          <Route path="/ActualizarTrabajoProfesor/:id" element={<ActualizarTrabajoProfesor />} />
+          <Route path="/VerTrabajoProfesor/:trabajoId/:aulaId" element={<VerTrabajoProfesor />} />
+          <Route path="/VerTrabajoEntregadoProfesor/:trabajoId/:aulaId" element={<VerTrabajoEntregadoProfesor />} />
 
-        {/*--Aqui los links del Alumno--*/}
-        <Route path="/PrincipalAlumno" element={<PrincipalAlumno />} />
-        <Route path="/NoticiaAlumno" element={<NoticiaAlumno />} />
-        <Route path="/VerNoticiaAlumno/:id" element={<VerNoticiaAlumno />} />
-        <Route path="/HorarioAlumno" element={<HorarioAlumno />} />
-        <Route path="/ClaseAlumno" element={<ClaseAlumno />} />
-        <Route path="/PerfilAlumno" element={<PerfilAlumno />} />
-        <Route path="/VerAulaAlumno/:id" element={<VerAulaAlumno />} />
-        <Route path="/TrabajoAlumno/:id" element={<TrabajoAlumno />} />
-        <Route path="/PersonaAlumno/:id" element={<PersonaAlumno />} />
-        <Route path="/VerTrabajoAlumno/:trabajoId/:aulaId" element={<VerTrabajoAlumno />} />
+          {/*--Aqui los links del Alumno--*/}
+          <Route path="/PrincipalAlumno" element={<PrincipalAlumno />} />
+          <Route path="/NoticiaAlumno" element={<NoticiaAlumno />} />
+          <Route path="/VerNoticiaAlumno/:id" element={<VerNoticiaAlumno />} />
+          <Route path="/HorarioAlumno" element={<HorarioAlumno />} />
+          <Route path="/ClaseAlumno" element={<ClaseAlumno />} />
+          <Route path="/PerfilAlumno" element={<PerfilAlumno />} />
+          <Route path="/VerAulaAlumno/:id" element={<VerAulaAlumno />} />
+          <Route path="/TrabajoAlumno/:id" element={<TrabajoAlumno />} />
+          <Route path="/PersonaAlumno/:id" element={<PersonaAlumno />} />
+          <Route path="/VerTrabajoAlumno/:trabajoId/:aulaId" element={<VerTrabajoAlumno />} />
 
-      </Routes>
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>
 );

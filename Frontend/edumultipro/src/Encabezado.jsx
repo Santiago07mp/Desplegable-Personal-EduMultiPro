@@ -1,29 +1,29 @@
-import './Encabezado.css';
 import evernoteImg from './assets/logo.png';
 
 function Encabezado() {
   return (
-    <>
-        {/*---Nav---*/}
-        <div className="container-fluid" id="navegador">
-            <div className="row">
-                <div className="col-12 col-sm-12 col-md-3 col-lg-2 col-xl-2 col-xxl-2" id="n1">
-            
-                    <div className="d-flex justify-content-end my-lg-2 px-lg-4">
-                    <img id='img1' src={evernoteImg} alt="Ejemplo de notas" className="img-fluid" />
+    <header className="bg-white dark:bg-gray-800 shadow-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-20">
+                {/* Logo and Title */}
+                <div className="flex items-center">
+                    <div className="flex-shrink-0">
+                        <img className="h-12 w-auto" src={evernoteImg} alt="EduMultiPro Logo" />
+                    </div>
+                    <div className="ml-4">
+                        <h1 className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">EduMultiPro</h1>
                     </div>
                 </div>
-                <div className="col-12 col-sm-12 col-md-9 col-lg-4 col-xl-4 col-xxl-4 d-flex justify-content-start align-items-center" id="n2">
-                    <h1 className="primerTitulo">EduMultiPro</h1>
-                </div>
-                <div className="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 col-xxl-6 d-flex justify-content-center align-items-center" id="n3">
-                    <div className="">
-                    <h3>Tu Aliado En El Camino Educativo</h3>
-                    </div>
+
+                {/* Slogan (Hidden on small screens) */}
+                <div className="hidden md:block">
+                    <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 italic">
+                        "Tu Aliado En El Camino Educativo"
+                    </h3>
                 </div>
             </div>
         </div>
-    </>
+    </header>
   );
 }
 
